@@ -157,6 +157,11 @@ body {
     border-color: #ffffff70;
 }
 
+#convert-btn:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
 @media (max-width: 800px) {
     body {
         height: auto;
