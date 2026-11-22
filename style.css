@@ -4,7 +4,7 @@
     --muted-text: #ffffffbd;
     --border: #ffffff1f;
     --panel: #ffffff08;
-    --radius: 6px;
+    --radius: 10px;
 }
 
 @font-face {
@@ -52,8 +52,9 @@ body {
 }
 
 #header-logo {
-    width: 74px;
+    width: 80px;
     height: auto;
+    margin: 15px;
 }
 
 #header-text {
@@ -65,7 +66,7 @@ body {
 
 #content {
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: calc(var(--radius) * 2);
     background-color: var(--panel);
     width: 100%;
     max-width: 72rem;
@@ -80,6 +81,7 @@ body {
 .content-panel {
     min-width: 0;
     height: 100%;
+    position: relative;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     display: flex;
@@ -87,6 +89,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 1.25rem;
+    padding: 3.75rem 1.25rem 1.25rem;
 }
 
 .convert-from-to {
@@ -112,6 +115,18 @@ body {
     font-size: 1.25rem;
     padding: 0.75rem 1rem;
     transition: border-color 160ms ease;
+}
+
+.conversion-input::-webkit-inner-spin-button,
+.conversion-input::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.conversion-input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
 }
 
 .conversion-input:focus {
@@ -265,9 +280,12 @@ body {
 }
 
 .content-panel h2 {
+    position: absolute;
+    top: 1rem;
+    left: 1.25rem;
     margin: 0;
     font-family: 'Geo', sans-serif;
-    font-size: 24px;
+    font-size: 1.35rem;
 }
 
 #quick-rates,
@@ -276,6 +294,30 @@ body {
     padding: 0 1rem;
     text-align: center;
     overflow-y: auto;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #ffffff55 transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    min-height: 20px;
+    border-radius: 999px;
+    background: #ffffff55;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: #ffffff80;
 }
 
 #quick-rates {
@@ -394,7 +436,7 @@ body {
 
     .content-panel {
         min-height: 10rem;
-        padding: 1.25rem 0.5rem;
+        padding: 3.75rem 1rem 1.25rem;
     }
 
     #conversion-container {
