@@ -41,7 +41,6 @@ body {
 #header {
     display: flex;
     flex-direction: row;
-    flex-direction: row;
     align-items: center;
     justify-content: center;
     margin-top: -10dvh;
@@ -96,7 +95,7 @@ body {
     border: 1px solid #ffffff2a;
     background-color: #000;
     color: var(--text);
-    width: 450px;
+    width: min(450px, 60vw);
     height:5dvh;
     font-size: 20px;
     padding: 10px;
@@ -124,7 +123,52 @@ body {
     font-size: 20px;
 }
 
+.content-panel h2 {
+    margin: 0;
+    font-family: 'Geo', sans-serif;
+    font-size: 24px;
+}
+
+#quick-rates,
+#conversion-history {
+    width: 100%;
+    padding: 0 1rem;
+    text-align: center;
+    overflow-y: auto;
+}
+
+#quick-rates p,
+#conversion-history p {
+    margin: 0.5rem 0;
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+#clear-history-btn {
+    background: transparent;
+    border: 1px solid #ffffff2a;
+    color: var(--muted-text);
+    padding: 0.4rem 0.8rem;
+}
+
+#convert-btn:hover,
+#clear-history-btn:hover,
+.currency-dropdown:hover {
+    border-color: #ffffff70;
+}
+
 @media (max-width: 800px) {
+    body {
+        height: auto;
+        min-height: 100%;
+        padding: 2rem 0;
+        justify-content: flex-start;
+    }
+
+    #header {
+        margin-top: 0;
+    }
+
     #header-text {
         font-size: clamp(2.5rem, 10vw, 5rem);
     }
@@ -141,5 +185,9 @@ body {
 
     .content-panel {
         min-height: 10rem;
+    }
+
+    .conversion-input {
+        width: min(280px, 55vw);
     }
 }
