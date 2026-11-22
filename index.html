@@ -21,9 +21,13 @@
                 <label for="convert-from-input" class="conversion-labels">Amount</label>
                 <div class="input-and-dropdown">
                     <input type="number" id="convert-from-input" class="conversion-input" placeholder="1.00" min="0" step="0.01">
-                    <div class="currency-select">
-                        <span id="convert-from-icon" class="fi fi-us" aria-hidden="true"></span>
-                        <select name="currency" id="convert-from-currency" class="currency-dropdown">
+                    <div class="currency-select" data-currency-select="convert-from-currency">
+                        <button id="convert-from-trigger" class="currency-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                            <span id="convert-from-icon" class="fi fi-us" aria-hidden="true"></span>
+                            <span id="convert-from-code">USD</span>
+                            <span class="currency-chevron" aria-hidden="true">⌄</span>
+                        </button>
+                        <select name="currency" id="convert-from-currency" class="currency-dropdown" aria-hidden="true" tabindex="-1">
                             <option value="USD" selected>USD</option>
                             <option value="EUR">EUR</option>
                             <option value="GBP">GBP</option>
@@ -33,6 +37,7 @@
                             <option value="CHF">CHF</option>
                             <option value="CNY">CNY</option>
                         </select>
+                        <div id="convert-from-menu" class="currency-menu" role="listbox" aria-label="Source currency"></div>
                     </div>
                 </div>
             </div>
@@ -45,9 +50,13 @@
                 <label for="convert-to-input" class="conversion-labels">Result</label>
                 <div class="input-and-dropdown">
                     <input type="number" id="convert-to-input" class="conversion-input" placeholder="1.00" readonly>
-                    <div class="currency-select">
-                        <span id="convert-to-icon" class="fi fi-eu" aria-hidden="true"></span>
-                        <select name="currency" id="convert-to-currency" class="currency-dropdown">
+                    <div class="currency-select" data-currency-select="convert-to-currency">
+                        <button id="convert-to-trigger" class="currency-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                            <span id="convert-to-icon" class="fi fi-eu" aria-hidden="true"></span>
+                            <span id="convert-to-code">EUR</span>
+                            <span class="currency-chevron" aria-hidden="true">⌄</span>
+                        </button>
+                        <select name="currency" id="convert-to-currency" class="currency-dropdown" aria-hidden="true" tabindex="-1">
                             <option value="USD">USD</option>
                             <option value="EUR" selected>EUR</option>
                             <option value="GBP">GBP</option>
@@ -57,6 +66,7 @@
                             <option value="CHF">CHF</option>
                             <option value="CNY">CNY</option>
                         </select>
+                        <div id="convert-to-menu" class="currency-menu" role="listbox" aria-label="Result currency"></div>
                     </div>
                 </div>
             </div>
