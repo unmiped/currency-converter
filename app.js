@@ -3,6 +3,7 @@ const fromCurrency = document.getElementById('convert-from-currency');
 const convertButton = document.getElementById('convert-btn');
 const resultInput = document.getElementById('convert-to-input');
 const toCurrency = document.getElementById('convert-to-currency');
+const swapButton = document.getElementById('swap-btn');
 const quickRates = document.getElementById('quick-rates');
 const historyContainer = document.getElementById('conversion-history');
 const clearHistoryButton = document.getElementById('clear-history-btn');
@@ -116,6 +117,14 @@ function renderHistory(history = getHistory()) {
 }
 
 convertButton.addEventListener('click', convert);
+swapButton.addEventListener('click', () => {
+    const previousFrom = fromCurrency.value;
+    fromCurrency.value = toCurrency.value;
+    toCurrency.value = previousFrom;
+    resultInput.value = '';
+
+    if (amountInput.value) convert();
+});
 amountInput.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') convert();
 });
