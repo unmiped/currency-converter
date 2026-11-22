@@ -125,33 +125,96 @@ body {
 }
 
 .currency-dropdown {
-    background-color: #000;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    min-width: 5.25rem;
-    padding: 0 0.75rem;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .currency-select {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    position: relative;
 }
 
-.currency-select .fi {
+.currency-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 3.25rem;
+    min-width: 8.25rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #000;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.currency-trigger .fi,
+.currency-option .fi {
     width: 1.75rem;
     border-radius: 3px;
     flex: 0 0 auto;
     box-shadow: 0 0 0 1px #ffffff24;
 }
 
-.quick-rate-icon {
-    display: inline-block;
-    margin-right: 0.5rem;
-    vertical-align: middle;
-    border-radius: 3px;
-    box-shadow: 0 0 0 1px #ffffff24;
+.currency-chevron {
+    margin-left: auto;
+    color: var(--muted-text);
+    font-size: 0.75rem;
+}
+
+.currency-menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    width: 15rem;
+    max-height: 16rem;
+    overflow-y: auto;
+    display: none;
+    padding: 0.35rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #111;
+    box-shadow: 0 12px 32px #000b;
+}
+
+.currency-menu.open {
+    display: block;
+}
+
+.currency-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.currency-option:hover,
+.currency-option:focus-visible {
+    background: #ffffff12;
+    outline: none;
+}
+
+.currency-option > span:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+.currency-option small {
+    color: var(--muted-text);
+    margin-top: 0.15rem;
 }
 
 #convert-btn {
@@ -215,11 +278,55 @@ body {
     overflow-y: auto;
 }
 
+#quick-rates {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    max-height: 14rem;
+    text-align: left;
+}
+
 #quick-rates p,
 #conversion-history p {
     margin: 0.5rem 0;
     color: var(--muted-text);
     font-size: 14px;
+}
+
+.quick-rate-row {
+    width: 100%;
+    min-height: 2.75rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #ffffff05;
+    color: var(--text);
+    padding: 0.45rem 0.55rem;
+    cursor: pointer;
+    text-align: left;
+}
+
+.quick-rate-row:hover {
+    border-color: #ffffff70;
+    background: #ffffff0d;
+}
+
+.quick-rate-icon {
+    width: 1.55rem;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px #ffffff24;
+}
+
+.quick-rate-name {
+    color: var(--muted-text);
+    font-size: 0.75rem;
+}
+
+.quick-rate-row strong {
+    font-size: 0.82rem;
 }
 
 #convert-btn:hover,
@@ -259,6 +366,10 @@ body {
 
     .conversion-input {
         width: min(25rem, 48vw);
+    }
+
+    #quick-rates {
+        max-height: 9.5rem;
     }
 }
 
@@ -300,6 +411,14 @@ body {
         width: min(260px, 50vw);
     }
 
+    .currency-trigger {
+        min-width: 7.25rem;
+    }
+
+    .currency-menu {
+        width: min(15rem, calc(100vw - 3rem));
+    }
+
     .icon-btn {
         margin: -0.25rem 0;
     }
@@ -332,13 +451,13 @@ body {
         font-size: 1.1rem;
     }
 
-    .currency-select {
-        gap: 0.25rem;
+    .currency-trigger {
+        min-width: 7rem;
+        width: 7rem;
+        padding: 0 0.55rem;
     }
 
-    .currency-dropdown {
-        min-width: 4.75rem;
-        width: 4.75rem;
-        padding: 0 0.35rem;
+    .currency-menu {
+        width: 13.5rem;
     }
 }
