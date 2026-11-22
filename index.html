@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.5.0/css/flag-icons.min.css">
     <link rel="stylesheet" href="style.css">
     <title>UM Currency Converter</title>
 </head>
@@ -20,16 +21,19 @@
                 <label for="convert-from-input" class="conversion-labels">Amount</label>
                 <div class="input-and-dropdown">
                     <input type="number" id="convert-from-input" class="conversion-input" placeholder="1.00" min="0" step="0.01">
-                    <select name="currency" id="convert-from-currency" class="currency-dropdown">
-                        <option value="USD" selected>USD</option>
-                        <option value="EUR">EUR</option>
-                        <option value="GBP">GBP</option>
-                        <option value="JPY">JPY</option>
-                        <option value="CAD">CAD</option>
-                        <option value="AUD">AUD</option>
-                        <option value="CHF">CHF</option>
-                        <option value="CNY">CNY</option>
-                    </select>
+                    <div class="currency-select">
+                        <span id="convert-from-icon" class="fi fi-us" aria-hidden="true"></span>
+                        <select name="currency" id="convert-from-currency" class="currency-dropdown">
+                            <option value="USD" selected>USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="JPY">JPY</option>
+                            <option value="CAD">CAD</option>
+                            <option value="AUD">AUD</option>
+                            <option value="CHF">CHF</option>
+                            <option value="CNY">CNY</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
@@ -41,16 +45,19 @@
                 <label for="convert-to-input" class="conversion-labels">Result</label>
                 <div class="input-and-dropdown">
                     <input type="number" id="convert-to-input" class="conversion-input" placeholder="1.00" readonly>
-                    <select name="currency" id="convert-to-currency" class="currency-dropdown">
-                        <option value="USD">USD</option>
-                        <option value="EUR" selected>EUR</option>
-                        <option value="GBP">GBP</option>
-                        <option value="JPY">JPY</option>
-                        <option value="CAD">CAD</option>
-                        <option value="AUD">AUD</option>
-                        <option value="CHF">CHF</option>
-                        <option value="CNY">CNY</option>
-                    </select>
+                    <div class="currency-select">
+                        <span id="convert-to-icon" class="fi fi-eu" aria-hidden="true"></span>
+                        <select name="currency" id="convert-to-currency" class="currency-dropdown">
+                            <option value="USD">USD</option>
+                            <option value="EUR" selected>EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="JPY">JPY</option>
+                            <option value="CAD">CAD</option>
+                            <option value="AUD">AUD</option>
+                            <option value="CHF">CHF</option>
+                            <option value="CNY">CNY</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>
