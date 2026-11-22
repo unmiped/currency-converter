@@ -114,7 +114,6 @@ body {
     height: 3.25rem;
     font-size: 1.25rem;
     padding: 0.75rem 1rem;
-    transition: border-color 160ms ease;
 }
 
 .conversion-input::-webkit-inner-spin-button,
@@ -171,9 +170,7 @@ body {
 .currency-trigger .fi,
 .currency-option .fi {
     width: 1.75rem;
-    border-radius: 3px;
     flex: 0 0 auto;
-    box-shadow: 0 0 0 1px #ffffff24;
 }
 
 .currency-chevron {
@@ -233,15 +230,14 @@ body {
 }
 
 #convert-btn {
-    background-color: #fff;
-    border: 1px solid #fff;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    color: #000;
+    color: var(--text);
     width: 9rem;
     height: 3rem;
     font-size: 1rem;
     cursor: pointer;
-    transition: background-color 160ms ease, color 160ms ease;
 }
 
 .icon-btn {
@@ -253,25 +249,23 @@ body {
     border-radius: 50%;
     font-size: 1.25rem;
     cursor: pointer;
-    transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .icon-btn:hover {
     border-color: #ffffff70;
-    background-color: #ffffff0a;
 }
 
 #clear-history-btn {
     background: transparent;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    color: var(--muted-text);
+    color: var(--text);
     padding: 0.5rem 0.75rem;
     cursor: pointer;
 }
 
 #convert-btn:hover:not(:disabled) {
-    background-color: #e9e9e9;
+    border-color: #ffffff70;
 }
 
 #convert-btn:disabled {
@@ -353,13 +347,10 @@ body {
 
 .quick-rate-row:hover {
     border-color: #ffffff70;
-    background: #ffffff0d;
 }
 
 .quick-rate-icon {
     width: 1.55rem;
-    border-radius: 3px;
-    box-shadow: 0 0 0 1px #ffffff24;
 }
 
 .quick-rate-name {
