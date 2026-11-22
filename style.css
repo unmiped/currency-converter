@@ -2,6 +2,8 @@
     --bg: #000;
     --text: #e7e7e7;
     --muted-text: #ffffffbd;
+    --border: #ffffff1f;
+    --panel: #ffffff08;
 }
 
 @font-face {
@@ -32,7 +34,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2rem;
+    gap: 1.5rem;
     background-color: var(--bg);
     color: var(--text);
     font-family: 'Roboto', sans-serif;
@@ -43,41 +45,44 @@ body {
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    margin-top: -10dvh;
+    gap: 0.25rem;
+    margin-top: -6dvh;
 }
 
 #header-logo {
-    width: 180px;
+    width: 74px;
     height: auto;
 }
 
 #header-text {
-    font-size: 100px;
+    font-size: clamp(3.25rem, 6vw, 5.25rem);
     font-family: 'Geo';
     margin: 0;
+    letter-spacing: 0.02em;
 }
 
 #content {
-    border: 1px solid #ffffff2a;
-    background-color: #ffffff0a;
+    border: 1px solid var(--border);
+    background-color: var(--panel);
     width: 100%;
-    max-width: 65vw;
-    height: 40dvh;
-    padding: 1rem;
+    max-width: 72rem;
+    min-height: 23rem;
+    height: min(42dvh, 30rem);
+    padding: 0.75rem;
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
-    gap: 1rem;
+    gap: 0.75rem;
 }
 
 .content-panel {
     min-width: 0;
     height: 100%;
-    border: 1px solid #ffffff2a;
+    border: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2rem;
+    gap: 1.25rem;
 }
 
 .convert-from-to {
@@ -88,17 +93,24 @@ body {
 .conversion-labels {
     padding: 0 0 5px 10px;
     color: var(--text);
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
 }
 
 .conversion-input {
     outline: none;
-    border: 1px solid #ffffff2a;
+    border: 1px solid var(--border);
     background-color: #000;
     color: var(--text);
-    width: min(450px, 60vw);
-    height:5dvh;
-    font-size: 20px;
-    padding: 10px;
+    width: min(25rem, 35vw);
+    height: 3.25rem;
+    font-size: 1.25rem;
+    padding: 0.75rem 1rem;
+    transition: border-color 160ms ease;
+}
+
+.conversion-input:focus {
+    border-color: #ffffff70;
 }
 
 .input-and-dropdown {
@@ -110,17 +122,54 @@ body {
 .currency-dropdown {
     background-color: #000;
     color: var(--text);
-    border: 1px solid #ffffff2a;
-    padding: 0 10px 0 10px;
+    border: 1px solid var(--border);
+    min-width: 5.25rem;
+    padding: 0 0.75rem;
 }
 
 #convert-btn {
-    background-color: #ffffff0a;
-    border: 1px solid #ffffff2a;
+    background-color: #fff;
+    border: 1px solid #fff;
+    color: #000;
+    width: 9rem;
+    height: 3rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.icon-btn {
+    background: transparent;
+    border: 1px solid var(--border);
     color: var(--text);
-    width: 150px;
-    height: 5dvh;
-    font-size: 20px;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.icon-btn:hover {
+    border-color: #ffffff70;
+    transform: rotate(180deg);
+}
+
+#clear-history-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted-text);
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+}
+
+#convert-btn:hover:not(:disabled) {
+    background-color: #e9e9e9;
+}
+
+#convert-btn:disabled {
+    cursor: wait;
+    opacity: 0.6;
 }
 
 .content-panel h2 {
@@ -144,29 +193,17 @@ body {
     font-size: 14px;
 }
 
-#clear-history-btn {
-    background: transparent;
-    border: 1px solid #ffffff2a;
-    color: var(--muted-text);
-    padding: 0.4rem 0.8rem;
-}
-
 #convert-btn:hover,
 #clear-history-btn:hover,
 .currency-dropdown:hover {
     border-color: #ffffff70;
 }
 
-#convert-btn:disabled {
-    cursor: wait;
-    opacity: 0.6;
-}
-
 @media (max-width: 800px) {
     body {
         height: auto;
         min-height: 100%;
-        padding: 2rem 0;
+        padding: 1.5rem 0;
         justify-content: flex-start;
     }
 
@@ -179,20 +216,26 @@ body {
     }
 
     #header-logo {
-        width: clamp(90px, 20vw, 140px);
+        width: clamp(48px, 12vw, 68px);
     }
 
     #content {
-        max-width: 90vw;
+        max-width: calc(100vw - 1.5rem);
         height: auto;
         grid-template-columns: 1fr;
+        padding: 0.5rem;
     }
 
     .content-panel {
         min-height: 10rem;
+        padding: 1.25rem 0.5rem;
     }
 
     .conversion-input {
-        width: min(280px, 55vw);
+        width: min(280px, 52vw);
+    }
+
+    .icon-btn {
+        margin: -0.25rem 0;
     }
 }
