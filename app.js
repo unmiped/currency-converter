@@ -6,6 +6,8 @@ const toCurrency = document.getElementById('convert-to-currency');
 const swapButton = document.getElementById('swap-btn');
 const fromIcon = document.getElementById('convert-from-icon');
 const toIcon = document.getElementById('convert-to-icon');
+const fromCode = document.getElementById('convert-from-code');
+const toCode = document.getElementById('convert-to-code');
 const quickRates = document.getElementById('quick-rates');
 const historyContainer = document.getElementById('conversion-history');
 const clearHistoryButton = document.getElementById('clear-history-btn');
@@ -25,8 +27,21 @@ const currencyFlags = {
     CNY: 'cn'
 };
 
-function updateCurrencyIcon(icon, currency) {
+const currencyNames = {
+    USD: 'US Dollar',
+    EUR: 'Euro',
+    GBP: 'British Pound',
+    JPY: 'Japanese Yen',
+    CAD: 'Canadian Dollar',
+    AUD: 'Australian Dollar',
+    CHF: 'Swiss Franc',
+    CNY: 'Chinese Yuan'
+};
+
+function updateCurrencySelect(select, icon, code) {
+    const currency = select.value;
     icon.className = `fi fi-${currencyFlags[currency]}`;
+    code.textContent = currency;
 }
 
 function getHistory() {
@@ -106,11 +121,23 @@ async function renderQuickRates() {
 
         quickCurrencies.forEach((currency) => {
             if (!data.rates[currency]) return;
-            const row = document.createElement('p');
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'quick-rate-row';
             const icon = document.createElement('span');
             icon.className = `fi fi-${currencyFlags[currency]} quick-rate-icon`;
             icon.setAttribute('aria-hidden', 'true');
-            row.append(icon, `1 USD = ${data.rates[currency].toFixed(4)} ${currency}`);
+            const name = document.createElement('span');
+            name.className = 'quick-rate-name';
+            name.textContent = currencyNames[currency];
+            const value = document.createElement('strong');
+            value.textContent = data.rates[currency].toFixed(4);
+            row.append(icon, name, value);
+            row.addEventListener('click', () => {
+                toCurrency.value = currency;
+                updateCurrencySelect(toCurrency, toIcon, toCode);
+                if (amountInput.value) convert();
+            });
             quickRates.appendChild(row);
         });
     } catch (error) {
@@ -136,14 +163,75 @@ function renderHistory(history = getHistory()) {
 }
 
 convertButton.addEventListener('click', convert);
-fromCurrency.addEventListener('change', () => updateCurrencyIcon(fromIcon, fromCurrency.value));
-toCurrency.addEventListener('change', () => updateCurrencyIcon(toIcon, toCurrency.value));
+
+function setupCurrencySelect(select, trigger, menu, icon, code) {
+    [...select.options].forEach((option) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'currency-option';
+        item.setAttribute('role', 'option');
+        item.dataset.value = option.value;
+        item.innerHTML = `<span class="fi fi-${currencyFlags[option.value]}" aria-hidden="true"></span><span><strong>${option.value}</strong><small>${currencyNames[option.value]}</small></span>`;
+
+        item.addEventListener('click', () => {
+            select.value = option.value;
+            updateCurrencySelect(select, icon, code);
+            menu.classList.remove('open');
+            trigger.setAttribute('aria-expanded', 'false');
+        });
+        menu.appendChild(item);
+    });
+
+    trigger.addEventListener('click', () => {
+        document.querySelectorAll('.currency-menu.open').forEach((openMenu) => {
+            if (openMenu !== menu) openMenu.classList.remove('open');
+        });
+        menu.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', String(menu.classList.contains('open')));
+    });
+
+    select.addEventListener('change', () => updateCurrencySelect(select, icon, code));
+}
+
+setupCurrencySelect(
+    fromCurrency,
+    document.getElementById('convert-from-trigger'),
+    document.getElementById('convert-from-menu'),
+    fromIcon,
+    fromCode
+);
+setupCurrencySelect(
+    toCurrency,
+    document.getElementById('convert-to-trigger'),
+    document.getElementById('convert-to-menu'),
+    toIcon,
+    toCode
+);
+updateCurrencySelect(fromCurrency, fromIcon, fromCode);
+updateCurrencySelect(toCurrency, toIcon, toCode);
+
+document.addEventListener('click', (event) => {
+    if (event.target.closest('.currency-select')) return;
+    document.querySelectorAll('.currency-menu.open').forEach((menu) => {
+        menu.classList.remove('open');
+        menu.parentElement.querySelector('.currency-trigger').setAttribute('aria-expanded', 'false');
+    });
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.currency-menu.open').forEach((menu) => {
+        menu.classList.remove('open');
+        menu.parentElement.querySelector('.currency-trigger').setAttribute('aria-expanded', 'false');
+    });
+});
+
 swapButton.addEventListener('click', () => {
     const previousFrom = fromCurrency.value;
     fromCurrency.value = toCurrency.value;
     toCurrency.value = previousFrom;
-    updateCurrencyIcon(fromIcon, fromCurrency.value);
-    updateCurrencyIcon(toIcon, toCurrency.value);
+    updateCurrencySelect(fromCurrency, fromIcon, fromCode);
+    updateCurrencySelect(toCurrency, toIcon, toCode);
     resultInput.value = '';
 
     if (amountInput.value) convert();
