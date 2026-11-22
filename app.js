@@ -4,6 +4,8 @@ const convertButton = document.getElementById('convert-btn');
 const resultInput = document.getElementById('convert-to-input');
 const toCurrency = document.getElementById('convert-to-currency');
 const swapButton = document.getElementById('swap-btn');
+const fromIcon = document.getElementById('convert-from-icon');
+const toIcon = document.getElementById('convert-to-icon');
 const quickRates = document.getElementById('quick-rates');
 const historyContainer = document.getElementById('conversion-history');
 const clearHistoryButton = document.getElementById('clear-history-btn');
@@ -12,6 +14,20 @@ const API_URL = 'https://api.frankfurter.dev/v1/latest';
 const quickCurrencies = ['EUR', 'GBP', 'JPY', 'CAD', 'AUD', 'CHF', 'CNY'];
 const rateCache = new Map();
 const historyKey = 'currency-converter-history';
+const currencyFlags = {
+    USD: 'us',
+    EUR: 'eu',
+    GBP: 'gb',
+    JPY: 'jp',
+    CAD: 'ca',
+    AUD: 'au',
+    CHF: 'ch',
+    CNY: 'cn'
+};
+
+function updateCurrencyIcon(icon, currency) {
+    icon.className = `fi fi-${currencyFlags[currency]}`;
+}
 
 function getHistory() {
     try {
@@ -91,7 +107,10 @@ async function renderQuickRates() {
         quickCurrencies.forEach((currency) => {
             if (!data.rates[currency]) return;
             const row = document.createElement('p');
-            row.textContent = `1 USD = ${data.rates[currency].toFixed(4)} ${currency}`;
+            const icon = document.createElement('span');
+            icon.className = `fi fi-${currencyFlags[currency]} quick-rate-icon`;
+            icon.setAttribute('aria-hidden', 'true');
+            row.append(icon, `1 USD = ${data.rates[currency].toFixed(4)} ${currency}`);
             quickRates.appendChild(row);
         });
     } catch (error) {
@@ -117,10 +136,14 @@ function renderHistory(history = getHistory()) {
 }
 
 convertButton.addEventListener('click', convert);
+fromCurrency.addEventListener('change', () => updateCurrencyIcon(fromIcon, fromCurrency.value));
+toCurrency.addEventListener('change', () => updateCurrencyIcon(toIcon, toCurrency.value));
 swapButton.addEventListener('click', () => {
     const previousFrom = fromCurrency.value;
     fromCurrency.value = toCurrency.value;
     toCurrency.value = previousFrom;
+    updateCurrencyIcon(fromIcon, fromCurrency.value);
+    updateCurrencyIcon(toIcon, toCurrency.value);
     resultInput.value = '';
 
     if (amountInput.value) convert();
