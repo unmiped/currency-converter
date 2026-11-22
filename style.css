@@ -4,6 +4,7 @@
     --muted-text: #ffffffbd;
     --border: #ffffff1f;
     --panel: #ffffff08;
+    --radius: 6px;
 }
 
 @font-face {
@@ -38,6 +39,7 @@ body {
     background-color: var(--bg);
     color: var(--text);
     font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
 }
 
 #header {
@@ -63,6 +65,7 @@ body {
 
 #content {
     border: 1px solid var(--border);
+    border-radius: var(--radius);
     background-color: var(--panel);
     width: 100%;
     max-width: 72rem;
@@ -78,6 +81,7 @@ body {
     min-width: 0;
     height: 100%;
     border: 1px solid var(--border);
+    border-radius: var(--radius);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -100,6 +104,7 @@ body {
 .conversion-input {
     outline: none;
     border: 1px solid var(--border);
+    border-radius: var(--radius);
     background-color: #000;
     color: var(--text);
     width: min(25rem, 35vw);
@@ -123,13 +128,36 @@ body {
     background-color: #000;
     color: var(--text);
     border: 1px solid var(--border);
+    border-radius: var(--radius);
     min-width: 5.25rem;
     padding: 0 0.75rem;
+}
+
+.currency-select {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.currency-select .fi {
+    width: 1.75rem;
+    border-radius: 3px;
+    flex: 0 0 auto;
+    box-shadow: 0 0 0 1px #ffffff24;
+}
+
+.quick-rate-icon {
+    display: inline-block;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px #ffffff24;
 }
 
 #convert-btn {
     background-color: #fff;
     border: 1px solid #fff;
+    border-radius: var(--radius);
     color: #000;
     width: 9rem;
     height: 3rem;
@@ -147,17 +175,18 @@ body {
     border-radius: 50%;
     font-size: 1.25rem;
     cursor: pointer;
-    transition: border-color 160ms ease, transform 160ms ease;
+    transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .icon-btn:hover {
     border-color: #ffffff70;
-    transform: rotate(180deg);
+    background-color: #ffffff0a;
 }
 
 #clear-history-btn {
     background: transparent;
     border: 1px solid var(--border);
+    border-radius: var(--radius);
     color: var(--muted-text);
     padding: 0.5rem 0.75rem;
     cursor: pointer;
@@ -199,7 +228,7 @@ body {
     border-color: #ffffff70;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1100px) {
     body {
         height: auto;
         min-height: 100%;
@@ -209,6 +238,33 @@ body {
 
     #header {
         margin-top: 0;
+    }
+
+    #content {
+        max-width: calc(100vw - 2rem);
+        height: auto;
+        min-height: 0;
+        grid-template-columns: 1.8fr 1fr;
+    }
+
+    #conversion-container {
+        grid-row: span 2;
+        min-height: 22rem;
+    }
+
+    #quick-rates-container,
+    #history-container {
+        min-height: 10.5rem;
+    }
+
+    .conversion-input {
+        width: min(25rem, 48vw);
+    }
+}
+
+@media (max-width: 800px) {
+    body {
+        gap: 1rem;
     }
 
     #header-text {
@@ -221,7 +277,6 @@ body {
 
     #content {
         max-width: calc(100vw - 1.5rem);
-        height: auto;
         grid-template-columns: 1fr;
         padding: 0.5rem;
     }
@@ -231,11 +286,59 @@ body {
         padding: 1.25rem 0.5rem;
     }
 
+    #conversion-container {
+        grid-row: auto;
+        min-height: 25rem;
+    }
+
+    #quick-rates-container,
+    #history-container {
+        min-height: 9rem;
+    }
+
     .conversion-input {
-        width: min(280px, 52vw);
+        width: min(260px, 50vw);
     }
 
     .icon-btn {
         margin: -0.25rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    #header {
+        gap: 0;
+    }
+
+    #header-text {
+        font-size: clamp(2.1rem, 12vw, 3.25rem);
+    }
+
+    #header-logo {
+        width: 42px;
+    }
+
+    .input-and-dropdown {
+        width: 100%;
+    }
+
+    .convert-from-to {
+        width: calc(100% - 2rem);
+    }
+
+    .conversion-input {
+        width: calc(100% - 6.75rem);
+        min-width: 0;
+        font-size: 1.1rem;
+    }
+
+    .currency-select {
+        gap: 0.25rem;
+    }
+
+    .currency-dropdown {
+        min-width: 4.75rem;
+        width: 4.75rem;
+        padding: 0 0.35rem;
     }
 }
