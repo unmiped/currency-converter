@@ -17,7 +17,7 @@
     <main id="content">
         <div id="conversion-container" class="content-panel">
             <div id="convert-from" class="convert-from-to">
-                <label for="amount" class="conversion-labels">Amount</label>
+                <label for="convert-from-input" class="conversion-labels">Amount</label>
                 <div class="input-and-dropdown">
                     <input type="number" id="convert-from-input" class="conversion-input" placeholder="1.00">
                     <select name="currency" id="convert-from-currency" class="currency-dropdown">
@@ -30,9 +30,9 @@
             <button id="convert-btn">Convert</button>
 
             <div id="convert-to" class="convert-from-to">
-                <label for="result" class="conversion-labels">Result</label>
+                <label for="convert-to-input" class="conversion-labels">Result</label>
                 <div class="input-and-dropdown">
-                    <input type="number" id="convert-to-input" class="conversion-input" placeholder="1.00">
+                    <input type="number" id="convert-to-input" class="conversion-input" placeholder="1.00" readonly>
                     <select name="currency" id="convert-to-currency" class="currency-dropdown">
                         <option value="USD">USD</option>
                         <option value="EUR" selected>EUR</option>
@@ -41,8 +41,13 @@
             </div>
         </div>
         <div id="quick-rates-container" class="content-panel">
+            <h2>Quick Rates</h2>
+            <div id="quick-rates"></div>
         </div>
         <div id="history-container" class="content-panel">
+            <h2>History</h2>
+            <div id="conversion-history"></div>
+            <button id="clear-history-btn" type="button">Clear history</button>
         </div>
     </main>
     <script src="app.js"></script>
