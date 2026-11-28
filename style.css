@@ -35,15 +35,13 @@ html {
 }
 
 body {
-    width: 90.9091vw;
-    margin-left: 4.54545%;
-    margin-right: 0;
+    width: 100%;
+    margin: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 1.5rem;
-    zoom: 1.1;
     background-color: var(--bg);
     color: var(--text);
     font-family: 'Roboto', sans-serif;
@@ -375,8 +373,7 @@ body {
 }
 
 #convert-btn:hover,
-#clear-history-btn:hover,
-.currency-dropdown:hover {
+#clear-history-btn:hover {
     border-color: #ffffff70;
 }
 
